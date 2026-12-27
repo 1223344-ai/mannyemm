@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MannyGPT — Быстрый ИИ-чат с зимним характером</title>
+    <meta
+      name="description"
+      content="Быстрый ИИ-чат с новогодним интерфейсом («Новогодняя ночь» и «Зимний снег»), режимами анализа, памятью, фото, видео, PDF/Word/Excel/PPT, голосом и озвучкой."
+    />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#090f17" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <!-- OpenGraph (Telegram, VK, Discord, WhatsApp) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MannyGPT" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="MannyGPT — Быстрый ИИ-чат с зимним характером" />
+    <meta
+      property="og:description"
+      content="Задавайте вопросы, разбирайте фото, видео и документы, говорите голосом и слушайте ответы. Тёмная тема «Новогодняя ночь» и светлая «Зимний снег»."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1408" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="MannyGPT — ночной зимний пейзаж со снегом" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MannyGPT — Быстрый ИИ-чат с зимним характером" />
+    <meta
+      name="twitter:description"
+      content="Быстрый ИИ-чат с режимами мышления, памятью, документами, голосовым вводом и озвучкой ответов."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MannyGPT",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ru",
+        "description": "Быстрый ИИ-чат с новогодним интерфейсом, режимами анализа, памятью о мышлении, разбором фото, видео и документов, голосовым вводом и озвучкой ответов.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "RUB"
+        }
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('mannygpt:theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[#d4a853]/30 dark:selection:bg-[#d4a853]/35">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

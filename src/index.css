@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-night-canvas: #090f17;
+  --color-night-surface: #0f1723;
+  --color-night-elevated: #141f2f;
+  --color-night-border: #1e2c3f;
+  --color-night-text: #f1f5f9;
+  --color-night-muted: #8fa1b6;
+  --color-night-accent: #d8ae5e;
+  --color-night-accent-hover: #e3bc71;
+
+  --color-snow-canvas: #f5f7fb;
+  --color-snow-surface: #ffffff;
+  --color-snow-elevated: #eef2f8;
+  --color-snow-border: #d9e1ec;
+  --color-snow-text: #0f1824;
+  --color-snow-muted: #56677c;
+  --color-snow-accent: #185745;
+  --color-snow-accent-hover: #134738;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--color-snow-canvas);
+    color: var(--color-snow-text);
+  }
+
+  html.dark,
+  html.dark body,
+  html.dark #root {
+    background-color: var(--color-night-canvas);
+    color: var(--color-night-text);
+    letter-spacing: 0.005em;
+  }
+
+  /* Custom refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(86, 103, 124, 0.25);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(86, 103, 124, 0.42);
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: rgba(143, 161, 182, 0.22);
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(143, 161, 182, 0.38);
+  }
+
+  /* Focus ring accessibility */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-snow-accent);
+    outline-offset: 2px;
+  }
+
+  html.dark button:focus-visible,
+  html.dark a:focus-visible,
+  html.dark input:focus-visible,
+  html.dark textarea:focus-visible,
+  html.dark select:focus-visible {
+    outline-color: var(--color-night-accent);
+  }
+}
+
+/* Subtle atmospheric winter background glow (compositor friendly, non-distracting) */
+.winter-backdrop {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -12%, rgba(196, 214, 236, 0.42), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 95% 92%, rgba(24, 87, 69, 0.05), transparent 65%);
+}
+
+html.dark .winter-backdrop {
+  background-image:
+    radial-gradient(ellipse 80% 52% at 50% -14%, rgba(36, 62, 94, 0.38), transparent 72%),
+    radial-gradient(ellipse 48% 36% at 88% 95%, rgba(216, 174, 94, 0.08), transparent 65%);
+}
+
+/* Smooth fade-in animation for messages & modals */
+@keyframes message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-message-enter {
+  animation: message-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-message-enter {
+    animation: none;
+  }
+}

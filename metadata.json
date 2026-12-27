@@ -1,0 +1,6 @@
+{
+  "name": "MannyGPT",
+  "description": "Быстрый ИИ-чат с новогодним интерфейсом («Новогодняя ночь» и «Зимний снег»), режимами мышления, памятью, загрузкой фото, видео и документов, голосовым вводом и озвучкой ответов.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
